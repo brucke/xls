@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-//content type
+// content type
 type contentHandler interface {
 	String(*WorkBook) []string
 	FirstCol() uint16
@@ -65,7 +65,7 @@ func (xf *XfRk) String(wb *WorkBook) string {
 				f = float64(i)
 			}
 			t := timeFromExcelTime(f, wb.dateMode == 1)
-			return t.Format("2006.01") //TODO it should be international
+			return t.Format(time.RFC3339) //TODO it should be international
 		}
 	}
 	return xf.Rk.String()
